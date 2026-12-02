@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#1b1c1e" />
+  <title>GymAmp – Set &amp; Rest Player</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <!-- Persistent problems: damaged data, storage failures -->
+    <div id="alerts" class="alerts" role="alert" hidden>
+      <p id="alert-text"></p>
+      <button id="btn-resetdata" class="key mini" type="button" data-i18n="resetData" hidden>Reset saved data</button>
+    </div>
+
+    <!-- A. Player: the device body -->
+    <section class="deck" aria-labelledby="player-h">
+      <header class="deck-top">
+        <h1 id="player-h" class="brand">GymAmp</h1>
+        <span class="model" data-i18n="tagline">set &amp; rest player</span>
+        <span class="led" data-led="idle" id="led" aria-hidden="true"></span>
+      </header>
+
+      <div class="lcd">
+        <div class="lcd-row">
+          <span id="status" class="status" role="status" aria-live="polite" data-phase="idle">Ready</span>
+        </div>
+        <div id="exercise" class="exercise">Barbell Squat</div>
+        <div class="readout">
+          <div class="cell"><span class="k" data-i18n="setLabel">Set</span><span id="setinfo" class="v">– / 4</span></div>
+          <div class="cell right"><span class="k" data-i18n="restLabel">Rest</span><span id="clock" class="v big" aria-live="off">00:00</span></div>
+        </div>
+      </div>
+
+      <div class="cassette" id="cassette" aria-hidden="true">
+        <div class="cass-label"><span>SIDE A</span><span class="cass-line"></span></div>
+        <div class="cass-window">
+          <span class="reel left"></span>
+          <span class="tape-bar"><span class="tape-fill"></span></span>
+          <span class="reel right"></span>
+        </div>
+      </div>
+
+      <div id="recover" class="recover" hidden>
+        <p><strong data-i18n="resumeFound">An unfinished session was found.</strong> <span id="recover-detail"></span></p>
+        <div class="key-row">
+          <button id="btn-recover-resume" class="key accent" type="button" data-i18n="resumeBtn">Resume</button>
+          <button id="btn-recover-discard" class="key" type="button" data-i18n="discardBtn">Discard</button>
+        </div>
+      </div>
+
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+      <div class="keys">
+        <div class="key-row small">
+          <button id="btn-start" class="key accent" type="button">Start</button>
+          <button id="btn-end" class="key" type="button" data-i18n="endSession">End Session</button>
+        </div>
+        <div class="key-row">
+          <button id="btn-pause" class="key" type="button">Pause</button>
+          <button id="btn-skip" class="key" type="button" data-i18n="skipRest">Skip Rest</button>
+        </div>
+        <button id="btn-set" class="key key-main" type="button" data-i18n="completeSet">Complete Set</button>
+      </div>
+
+      <div class="switches">
+        <button id="btn-sound" class="key mini" type="button" aria-pressed="false">Sound: Off</button>
+        <button id="btn-lang" class="key mini" type="button" data-i18n="langToggle" data-i18n-aria="langToggleLabel">中文</button>
+      </div>
+    </section>
+
+    <!-- B. Track list -->
+    <section class="card" aria-labelledby="list-h">
+      <div class="card-head"><h2 id="list-h" data-i18n="playlist">Workout playlist</h2>
+        <div class="head-actions">
+          <button id="btn-add" class="key mini" type="button" data-i18n="add">Add</button>
+          <button id="btn-reset" class="key mini" type="button" data-i18n="restoreDemo">Restore demo</button>
+        </div>
+      </div>
+      <p id="menu-note" class="menu-note" role="status" aria-live="polite"></p>
+      <ol id="playlist" class="playlist"></ol>
+    </section>
+
+    <!-- C. Log -->
+    <section class="card" aria-labelledby="log-h">
+      <div class="card-head"><h2 id="log-h" data-i18n="log">Session log</h2></div>
+      <div id="summary" class="summary"></div>
+      <h3 data-i18n="recent">Recent sessions</h3>
+      <ul id="recent" class="recent"></ul>
+    </section>
+  </main>
+  <dialog id="confirm" class="confirm" aria-labelledby="confirm-h">
+    <form method="dialog">
+      <h2 id="confirm-h" data-i18n="confirmTitle">End this session?</h2>
+      <p data-i18n="confirmBody">Progress will be discarded and not saved as a completed workout.</p>
+      <div class="actions">
+        <button class="key" value="cancel" type="submit" data-i18n="keepGoing">Keep going</button>
+        <button class="key accent" value="end" type="submit" data-i18n="confirmEnd">End session</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
