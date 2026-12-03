@@ -1,40 +1,24 @@
 # License notes
 
-Status: **no license chosen yet. Needs the owner's decision.** No `LICENSE` file has been added, and no copyright holder name has been guessed.
+Status (2026-12-02): **MIT adopted locally.** `LICENSE` exists in the repo root with the standard MIT text and the line `Copyright (c) 2026 handsomepidian9527`. `package.json` has `"license": "MIT"`. Nothing has been committed or pushed yet, so the public repo does not carry this license until the owner syncs it.
 
-## Project license proposal
+## What MIT covers
 
-There was no existing LICENSE in this new project. MIT is suggested because it is short, permissive and common for hackathon repos. To adopt it, the owner creates `LICENSE` in the repo root with this text, filling in the year and the real copyright holder:
+MIT applies to the content of this repo that the copyright holder has the right to license:
 
-```
-MIT License
+- `src/`, `index.html`, `scripts/`, `submission/video/*.mjs` and `compose.swift`.
+- The documentation in `README.md`, `docs/`, `.kiro/` and `submission/video/narration.txt` and `subtitles.srt`.
 
-Copyright (c) <YEAR> <COPYRIGHT HOLDER>
+It does **not** relicense anything owned by others, see below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Copyright line
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+- Holder text: `handsomepidian9527`, chosen by the owner. It matches the GitHub account in the `origin` remote URL. No real name or email is used.
+- Year: 2026 (the year the project was created and first worked on).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+## Third-party software
 
-Then also set `"license": "MIT"` in `package.json`, and update the License section of `README.md`.
-
-## Third-party licenses (checked 2026-12-02 from package-lock.json)
-
-All dependencies are **dev-only** (build and test tools). They are not shipped to users, except a small module-preload helper that Vite inserts into the built JS (Vite is MIT).
+Checked on 2026-12-02 from `package-lock.json` (3 direct packages, 83 packages in the lock file). All are **development tools**: they build and test the app and are not listed as runtime dependencies. They keep their own licenses; GymAmp's MIT license does not replace them.
 
 | License | Packages |
 |---|---|
@@ -44,10 +28,30 @@ All dependencies are **dev-only** (build and test tools). They are not shipped t
 | ISC | 1 |
 | BSD-3-Clause | 1 |
 
-- MPL-2.0 is file-level copyleft. It applies to lightningcss source files if they are modified and distributed. GymAmp neither modifies nor distributes them. It only runs them at build time, so this does not affect an MIT license for GymAmp. This is a plain reading, not legal advice.
-- No runtime libraries, fonts, images or audio files are included. The beep is generated with the Web Audio API, and the cassette look is CSS only.
-- To re-check: `node -e 'const l=require("./package-lock.json").packages;for(const[p,v]of Object.entries(l))if(p)console.log(v.license,p)'`.
+- Their license texts ship inside their own packages in `node_modules/` (not committed). Anyone who installs with `npm ci` gets them.
+- MPL-2.0 (lightningcss) is file-level copyleft. It applies if its own files are modified and distributed. GymAmp does neither: it only runs the tool at build time. This is a plain reading, not legal advice.
+- The built `dist/` contains GymAmp's code plus one small module-preload helper that Vite injects (Vite is MIT). If `dist/` is distributed on its own, that helper's origin is Vite; the MIT notice for Vite is in `node_modules/vite/LICENSE.md`. No other third-party code is bundled.
 
-## Branding
+## Fonts, images, audio
 
-The UI is an original design. It does not use Winamp, Sony Walkman or other brand names, logos, skins or artwork. "GymAmp" is the project's own name. The owner has not done a trademark search.
+- **Fonts**: none are shipped. The UI uses the system font stack (`-apple-system`, `SF Pro Text`, `Helvetica Neue`, Arial). Those fonts belong to the user's device and are not distributed with GymAmp.
+- **Images**: none. The cassette, LCD, keys and ripple are drawn with CSS.
+- **Audio**: none. The optional beep is generated at run time with the Web Audio API.
+
+## Demo video (`submission/video/`)
+
+- **Neither `.mp4` is tracked by Git**, and neither is part of the MIT-licensed repo content unless the owner decides to publish it under a license. The captions (`subtitles.srt`) and `narration.txt` are plain text and follow the repo's MIT license.
+- `demo-subtitled.mp4`: picture only, with burned-in English captions and **no audio track**. It has no synthetic voice, no music and no stock footage, so it carries none of the audio-licensing question below. Prefer this file for anything public until the open item is settled. Its picture is a screen recording of GymAmp plus text cards.
+- `demo.mp4`: same picture plus a voice-over made with the macOS built-in synthetic voice "Samantha" (`say`). The Apple terms on redistributing audio made with system voices were **not reviewed**, so this file is listed under the open items.
+- Screen footage shows only GymAmp and demo data. The system font used on screen belongs to macOS and is not distributed as a file.
+
+## Names
+
+The UI is an original design with no Winamp, Sony or other brand names, logos, skins or artwork. "GymAmp" is the project's own name; no trademark search was done.
+
+## Open items for the owner
+
+1. Commit `LICENSE`, `package.json` and the docs, then push, so the public repo shows the license. (Not done by the agent.)
+2. Check that GitHub shows "MIT License" on the repo page after the push.
+3. Publish `demo-subtitled.mp4` (no audio) if you want to avoid the question. Before publishing `demo.mp4`, confirm Apple's terms for the synthetic voice, or re-voice it with your own voice.
+4. If `handsomepidian9527` should become a real name or an organization later, change the line in `LICENSE`.

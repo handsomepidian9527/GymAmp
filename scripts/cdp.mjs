@@ -20,10 +20,11 @@ export async function launch(port = 9333) {
   const page = targets.find((t) => t.type === 'page');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener('open', r));
-  let id = 0; const pending = new Map();
+  let id = 0; const pending = new Map(); const handlers = new Map();
   ws.addEventListener('message', (m) => {
     const d = JSON.parse(m.data);
     if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
+    else if (d.method && handlers.has(d.method)) handlers.get(d.method)(d.params);
   });
   const send = (method, params = {}) => new Promise((res) => {
     const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params }));
@@ -35,7 +36,8 @@ export async function launch(port = 9333) {
   };
   const goto = async (url) => { await send('Page.enable'); await send('Page.navigate', { url }); await sleep(600); };
   const close = () => { try { ws.close(); } catch {} proc.kill(); };
-  return { send, ev, goto, close };
+  const on = (method, fn) => handlers.set(method, fn);
+  return { send, ev, goto, close, on };
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

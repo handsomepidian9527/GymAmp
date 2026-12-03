@@ -103,7 +103,9 @@ docs/             PRD, checkpoints, progress, verification, submission drafts
 
 ## License
 
-Not decided yet. See `docs/LICENSE_NOTES.md` for a proposed MIT license and the third-party license review. Until a LICENSE file is added, no open-source license is granted.
+GymAmp is released under the [MIT License](LICENSE). Copyright (c) 2026 handsomepidian9527.
+
+Third-party development tools (Vite, TypeScript, Vitest and their dependencies) keep their own licenses. The app ships no third-party fonts, images or audio. Details: [`docs/LICENSE_NOTES.md`](docs/LICENSE_NOTES.md).
 
 ## Built with Kiro
 

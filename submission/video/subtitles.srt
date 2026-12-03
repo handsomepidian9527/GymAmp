@@ -1,0 +1,88 @@
+1
+00:00:00,500 --> 00:00:05,647
+Between sets, I juggle a timer, a notes
+app, and my memory of which set I'm on.
+
+2
+00:00:05,897 --> 00:00:09,583
+GymAmp is a set and rest timer you play
+like a portable cassette deck.
+
+3
+00:00:10,785 --> 00:00:17,086
+A small LCD shows the exercise, set, and
+rest time, and the cassette window fills
+as you train.
+
+4
+00:00:17,437 --> 00:00:21,679
+Your workout is a track list. For this
+demo, I'm shortening the rests.
+
+5
+00:00:22,030 --> 00:00:24,867
+Bad input is flagged, never silently
+corrected.
+
+6
+00:00:25,218 --> 00:00:28,369
+Now I fix it, and the change is saved on
+this device.
+
+7
+00:00:28,718 --> 00:00:30,661
+Back at the deck, I press Start.
+
+8
+00:00:31,011 --> 00:00:36,348
+After the set, I press the big Complete
+Set key. A fast double tap still counts
+once.
+
+9
+00:00:36,699 --> 00:00:42,627
+Rest counts down from a deadline, not a
+running tally. I can pause if I'm
+interrupted, then resume.
+
+10
+00:00:42,979 --> 00:00:45,628
+When rest ends, the screen says what's
+next.
+
+11
+00:00:46,244 --> 00:00:49,474
+Second set done. This time, I skip the
+rest.
+
+12
+00:00:49,824 --> 00:00:54,649
+Reload in the middle of a rest, and the
+session waits for me. Nothing restarts on
+its own.
+
+13
+00:00:55,000 --> 00:00:58,414
+The last set goes straight to the summary,
+with no extra rest.
+
+14
+00:00:58,763 --> 00:01:03,651
+The summary and the last ten workouts are
+saved in the browser. There is no account
+and no server.
+
+15
+00:01:05,104 --> 00:01:09,535
+I built GymAmp in Kiro, from a written
+spec, one checkpoint at a time.
+
+16
+00:01:09,785 --> 00:01:16,935
+Kiro wrote the state machine, thirty-eight
+unit tests, and ninety-three browser
+checks it ran itself. All of them pass.
+
+17
+00:01:17,185 --> 00:01:19,422
+A retro interface, back to work.

@@ -1,0 +1,10 @@
+GymAmp demo narration (English, final). Synthetic voice: macOS "Samantha" via `say`, rate 175.
+
+[Intro]
+Between sets, I juggle a timer, a notes app, and my memory of which set I'm on. GymAmp is a set and rest timer you play like a portable cassette deck.
+
+[Live demo]
+A small LCD shows the exercise, set, and rest time, and the cassette window fills as you train. Your workout is a track list. For this demo, I'm shortening the rests. Bad input is flagged, never silently corrected. Now I fix it, and the change is saved on this device. Back at the deck, I press Start. After the set, I press the big Complete Set key. A fast double tap still counts once. Rest counts down from a deadline, not a running tally. I can pause if I'm interrupted, then resume. When rest ends, the screen says what's next. Second set done. This time, I skip the rest. Reload in the middle of a rest, and the session waits for me. Nothing restarts on its own. The last set goes straight to the summary, with no extra rest. The summary and the last ten workouts are saved in the browser. There is no account and no server.
+
+[Outro]
+I built GymAmp in Kiro, from a written spec, one checkpoint at a time. Kiro wrote the state machine, thirty-eight unit tests, and ninety-three browser checks it ran itself. All of them pass. A retro interface, back to work.

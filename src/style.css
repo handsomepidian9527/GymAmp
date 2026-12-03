@@ -213,7 +213,7 @@ body {
 .track.current { background: var(--cream-2); box-shadow: inset 4px 0 0 var(--orange); padding-left: 8px; }
 .track.current .n { color: var(--orange-dark); }
 
-.summary dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
+.summary dl { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
 .summary dt { color: var(--ink-2); }
 .summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .recent li { padding: 8px 2px; border-bottom: 1px dotted #9b9483; font-size: 14px; }

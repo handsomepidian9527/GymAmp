@@ -37,3 +37,21 @@ The checks from earlier rounds (CP0–CP3) are included in the suites above and 
 7. Hold the phone in one hand: Complete Set can be reached with the thumb, and the keys are not hidden by the Safari toolbar.
 8. Finish a whole workout: the summary and the recent list show it, and it is still there after a reload.
 9. Toggle 中文 and check that the labels read naturally.
+
+## Demo video (submission/video/)
+Checked on 2026-12-02 after the final render:
+- `demo.mp4`: 80.25 s (limit 150 s), 720×1280, one H.264 video track and one AAC audio track; decoded and sampled at several timestamps with AVFoundation.
+- Subtitle sync: speech onset in the muxed audio matched each of the 17 `subtitles.srt` start times within the 20 ms measurement step.
+- On-camera actions were asserted during recording (13/13): invalid sets flagged, edit saved, Start, double tap counted once, pause and resume, rest ending by itself with the text alert, Skip Rest, reload showing Resume/Discard, last set going straight to the summary, "4 of 4" summary.
+- Not checked: playback in QuickTime/YouTube by a person, audio quality by ear, real phone footage.
+
+### Product bug found while making the video
+In the Session log on a phone, the long "Elapsed (wall clock…)" label took the whole row and the values wrapped one character per line. Fixed in `src/style.css` (`.summary dl` columns). `npm run build`, `e2e-cp3` 16/16 and `layout-mobile` 10/10 passed after the fix, and the new recording shows the summary correctly. Earlier tests only read the text, so they could not catch it.
+
+## Silent subtitled version (`demo-subtitled.mp4`)
+Checked on 2026-12-02 with AVFoundation and `submission/video/capcheck.swift`:
+- 80.25 s (limit 180 s), 720×1280, 1 video track, **0 audio tracks**. The original `demo.mp4` is unchanged (7.47 MB, same timestamp).
+- Captions: all 17 cues were sampled at 3 times each (start+0.3 s, middle, end-0.1 s). The text was present every time, and the text box stayed at least 38 px from the left and right edges and 41 px from the top and bottom of the caption band. Nothing is clipped. The longest cues wrap to 3 lines and still fit.
+- Sync: caption timing comes from the same cue times as `subtitles.srt`. Presence at the start and end samples above confirms the captions appear and disappear within each cue window.
+- Looked at by eye: the 3-line captions at 39.7 s and 73.4 s are readable (white on a near-black band, 33 px bold).
+- Not checked: playback in QuickTime or YouTube by a person. There was no separate beep track in the recording, so none was kept.

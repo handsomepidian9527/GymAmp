@@ -8,7 +8,7 @@ Status: draft. Fields marked TODO need the owner. Do not submit as is.
 - **Repo URL**: TODO (public GitHub repo not created yet)
 - **Try it URL**: TODO (not deployed yet; `npm run build` produces a static `dist/`)
 - **Demo video (YouTube)**: TODO (script in `docs/DEMO_SCRIPT.md`; not recorded)
-- **License**: TODO (MIT proposed in `docs/LICENSE_NOTES.md`; not adopted yet)
+- **License**: MIT (`LICENSE`, local only until pushed; verify GitHub shows it)
 
 ## Inspiration
 
@@ -64,7 +64,7 @@ The portable cassette player is a dead consumer technology. GymAmp brings back i
 
 - [ ] Verify the official rules and required fields (the rules page returned HTTP 403 to our tool).
 - [ ] Public repo URL with the `.kiro/` folder.
-- [ ] Choose and add a license.
+- [x] License chosen (MIT) and added locally. [ ] Pushed to the public repo.
 - [ ] Deployed test URL or build instructions for judges.
 - [ ] Record and upload a demo video under 3 minutes.
 - [ ] Screenshots for the gallery.
