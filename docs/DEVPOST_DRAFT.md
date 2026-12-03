@@ -5,10 +5,10 @@ Status: draft. Fields marked TODO need the owner. Do not submit as is.
 - **Project name**: GymAmp
 - **Tagline**: A set-and-rest timer you play like a cassette deck.
 - **Category**: Resurrection
-- **Repo URL**: TODO (public GitHub repo not created yet)
-- **Try it URL**: TODO (not deployed yet; `npm run build` produces a static `dist/`)
+- **Repo URL**: https://github.com/handsomepidian9527/GymAmp (public, MIT; verified 2026-12-03)
+- **Try it URL**: https://handsomepidian9527.github.io/GymAmp/ (live; verified 2026-12-03)
 - **Demo video (YouTube)**: TODO (script in `docs/DEMO_SCRIPT.md`; not recorded)
-- **License**: MIT (`LICENSE`, local only until pushed; verify GitHub shows it)
+- **License**: MIT (`LICENSE` on `main`; GitHub detects "MIT License")
 
 ## Inspiration
 
@@ -63,8 +63,8 @@ The portable cassette player is a dead consumer technology. GymAmp brings back i
 ## TODO before submitting
 
 - [ ] Verify the official rules and required fields (the rules page returned HTTP 403 to our tool).
-- [ ] Public repo URL with the `.kiro/` folder.
-- [x] License chosen (MIT) and added locally. [ ] Pushed to the public repo.
-- [ ] Deployed test URL or build instructions for judges.
+- [x] Public repo URL with the `.kiro/` folder.
+- [x] License chosen (MIT), pushed, and detected by GitHub.
+- [x] Deployed test URL.
 - [ ] Record and upload a demo video under 3 minutes.
 - [ ] Screenshots for the gallery.

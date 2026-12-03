@@ -23,6 +23,12 @@ People who train with a fixed plan (sets, a rep target, rest times) and want one
 - **Optional rest-over beep** (off by default) and a text alert that always appears.
 - **English and Traditional Chinese** (繁體中文) toggle.
 
+## Live app
+
+<https://handsomepidian9527.github.io/GymAmp/>
+
+Deployed with GitHub Pages from `main` by `.github/workflows/pages.yml` (it runs `npm ci`, `npm test` and `npm run build`, then publishes `dist/`). To run it yourself, see below.
+
 ## Run it locally
 
 Requires Node.js 20 or newer (developed with Node 26.14.0) and npm.

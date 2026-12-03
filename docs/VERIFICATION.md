@@ -55,3 +55,17 @@ Checked on 2026-12-02 with AVFoundation and `submission/video/capcheck.swift`:
 - Sync: caption timing comes from the same cue times as `subtitles.srt`. Presence at the start and end samples above confirms the captions appear and disappear within each cue window.
 - Looked at by eye: the 3-line captions at 39.7 s and 73.4 s are readable (white on a near-black band, 33 px bold).
 - Not checked: playback in QuickTime or YouTube by a person. There was no separate beep track in the recording, so none was kept.
+
+## Publishing (2026-12-03)
+- Pushed to `origin/main` without force: `aca36a7` (license, docs, video scripts) and `73de239` (Pages workflow, `vite.config.ts` with `base: './'`).
+- GitHub API: repo is public; license detected as MIT; `LICENSE` raw URL 200; `.kiro/steering/gymamp.md` present; `submission/video/demo.mp4` raw URL 404 (not in Git).
+- GitHub Actions run `47041270568` on `73de239`: attempt 1 failed at `configure-pages` (Pages not enabled yet). After the owner enabled Pages (Source: GitHub Actions) and re-ran it, **attempt 2 succeeded** (install, 38 unit tests, build, deploy).
+- Sub-path check before going live: `dist/` served under `/GymAmp/` locally passed `e2e-cp3` 16/16.
+
+### Live site: https://handsomepidian9527.github.io/GymAmp/
+Checked 2026-12-03:
+- Page returns 200. Title is "GymAmp – Set & Rest Player". `assets/*.js` and `assets/*.css` return 200 with the right content types.
+- `scripts/e2e-cp3.mjs` against the live URL: **16/16 passed** (loads, Start, Complete Set once even with 5 rapid clicks, enters rest, pause/resume, skip rest, end confirm, full run to summary).
+- `scripts/e2e-cp4.mjs` against the live URL: **41/41 passed** (menu edit and validation, saving to localStorage on the https origin, reload recovery, damaged data, save failure, language).
+- iOS Simulator Safari opened the live URL: the deck and keys render correctly.
+- Not checked: a real phone, or other browsers.

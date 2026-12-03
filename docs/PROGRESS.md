@@ -29,3 +29,6 @@ MIT adopted locally on 2026-12-02: `LICENSE` (Copyright (c) 2026 handsomepidian9
 
 ## Silent subtitled video (added)
 `submission/video/demo-subtitled.mp4` (no audio, captions burned in, 80.25 s). `demo.mp4` kept as is. Details in `submission/video/README.md`. Not committed, pushed or uploaded.
+
+## Publishing status (2026-12-03)
+Repo public (MIT detected, `.kiro/` present, no videos in Git). App live at https://handsomepidian9527.github.io/GymAmp/ and verified (see `docs/VERIFICATION.md`). Remaining for the owner: YouTube upload of the video, gallery screenshots, reading the official rules, real-phone check, Devpost submission.

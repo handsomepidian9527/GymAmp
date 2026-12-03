@@ -20,9 +20,9 @@ Today's date in this environment is 2026-12-02, so the deadline [S2] is about 2 
 | Uses Kiro, documented | S3, B | **Done** | `docs/KIRO_USAGE.md`, `.kiro/steering/gymamp.md` |
 | `.kiro/` folder in repo | B | **Done locally** | `.kiro/steering/gymamp.md`; not in `.gitignore`. No specs or hooks, which is accurate |
 | Category fit | S3 | **Done (draft)** | Resurrection rationale in `docs/DEVPOST_DRAFT.md` |
-| **Public GitHub repo** | B | **Not verified** | The git `origin` points to `github.com/handsomepidian9527/GymAmp`, but the agent did not check whether it exists, is public, or has these files. Commit and push are the owner's step |
-| **Open-source license** | B | **Done locally; not yet in the public repo** | `LICENSE` (MIT, `Copyright (c) 2026 handsomepidian9527`), `package.json` `"license": "MIT"`, README License section, `docs/LICENSE_NOTES.md`. Needs commit + push by the owner, then check that GitHub shows "MIT License" |
-| **Testable version** | B | **To do (owner)** | Not deployed. `dist/` is static; any static host works |
+| **Public GitHub repo** | B | **Done (verified 2026-12-03)** | https://github.com/handsomepidian9527/GymAmp : API reports `visibility: public`; `.kiro/steering/gymamp.md` is on `main`; video files are not in the repo (raw URL returns 404) |
+| **Open-source license** | B | **Done (verified 2026-12-03)** | `LICENSE` is on `main`; GitHub's API detects `MIT` ("MIT License"); `Copyright (c) 2026 handsomepidian9527` |
+| **Testable version** | B | **Done (verified 2026-12-03)** | https://handsomepidian9527.github.io/GymAmp/ : GitHub Actions run succeeded on attempt 2 (`npm ci`, tests, build, deploy); page and both assets return 200; browser suites pass against the live URL (see `docs/VERIFICATION.md`); opens in iOS Simulator Safari |
 | **Demo video, < 3 min** | S4, B | **Video file made (80 s); upload is to do (owner)** | `submission/video/demo.mp4` (synthetic voice) and `demo-subtitled.mp4` (silent, captions burned in), both not in Git; `narration.txt`, `subtitles.srt`; headless-Chrome footage. Voice terms not reviewed, so prefer the silent file. Not uploaded to YouTube |
 | **Devpost submission** | B | **To do (owner)** | Text ready: `docs/DEVPOST_DRAFT.md`. Not submitted |
 | English description | B | **Done (draft)** | README.md, DEVPOST_DRAFT.md |
